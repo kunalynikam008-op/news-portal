@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsWorld</title>
+  <link rel="stylesheet" href="news.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+</head>
+<body>
+
+<!-- ================================================================
+     CSS-ONLY CONTROL INPUTS (Must be first children of body)
+================================================================ -->
+<!-- Dark Mode Toggle -->
+<input type="checkbox" id="dark-mode-toggle" class="ctrl-input">
+
+<!-- Navigation Toggle (Hamburger) -->
+<input type="checkbox" id="nav-toggle" class="ctrl-input">
+
+<!-- Search Overlay Toggle -->
+<input type="checkbox" id="search-toggle" class="ctrl-input">
+
+<!-- Hero Carousel Radio Inputs -->
+<input type="radio" name="hero-slide" id="hero-slide-1" class="ctrl-input" checked>
+<input type="radio" name="hero-slide" id="hero-slide-2" class="ctrl-input">
+<input type="radio" name="hero-slide" id="hero-slide-3" class="ctrl-input">
+
+<!-- Top Stories Carousel Radio Inputs -->
+<input type="radio" name="top-story" id="top-1" class="ctrl-input" checked>
+<input type="radio" name="top-story" id="top-2" class="ctrl-input">
+<input type="radio" name="top-story" id="top-3" class="ctrl-input">
+
+<!-- Gallery Lightbox Radio Inputs -->
+<input type="radio" name="lightbox" id="lb-none" class="ctrl-input" checked>
+<input type="radio" name="lightbox" id="lb-1" class="ctrl-input">
+<input type="radio" name="lightbox" id="lb-2" class="ctrl-input">
+<input type="radio" name="lightbox" id="lb-3" class="ctrl-input">
+<input type="radio" name="lightbox" id="lb-4" class="ctrl-input">
+<input type="radio" name="lightbox" id="lb-5" class="ctrl-input">
+<input type="radio" name="lightbox" id="lb-6" class="ctrl-input">
+
+<!-- ================================================================
+     MAIN WRAPPER (Sibling of inputs — enables CSS-only dark mode)
+================================================================ -->
+<div class="wrapper">
+
+    <!-- ============================================================
+         PAGE LOADER
+    ============================================================ -->
+    <div class="page-loader" aria-hidden="true">
+        <div class="loader-inner">
+            <div class="loader-logo">
+                <span class="loader-n">N</span><span class="loader-w">W</span>
+            </div>
+            <div class="loader-spinner">
+                <span></span><span></span><span></span>
+            </div>
+            <p class="loader-text">Loading NewsWorld...</p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         SCROLL PROGRESS BAR
+    ============================================================ -->
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         SEARCH OVERLAY
+    ============================================================ -->
+    <div class="search-overlay" role="search">
+        <label for="search-toggle" class="search-overlay-close" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </label>
+        <div class="search-overlay-content">
+            <h2 class="search-overlay-title">What are you looking for?</h2>
+            <div class="search-overlay-form">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search news, topics, authors..." aria-label="Search news">
+                <button type="button" class="search-overlay-btn">Search</button>
+            </div>
+            <div class="search-trending">
+                <span class="search-trending-label">Trending:</span>
+                <a href="#" class="search-tag">AI Technology</a>
+                <a href="#" class="search-tag">Cricket World Cup</a>
+                <a href="#" class="search-tag">Stock Market</a>
+                <a href="#" class="search-tag">Climate Change</a>
+                <a href="#" class="search-tag">Space Mission</a>
+                <a href="#" class="search-tag">Budget 2026</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         FLOATING SOCIAL BUTTONS
+    ============================================================ -->
+    <div class="floating-social" aria-label="Social media links">
+        <a href="#" class="float-social-btn fb" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+            <span>Facebook</span>
+        </a>
+        <a href="#" class="float-social-btn tw" aria-label="Twitter/X">
+            <i class="fab fa-x-twitter"></i>
+            <span>Twitter</span>
+        </a>
+        <a href="#" class="float-social-btn ig" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+            <span>Instagram</span>
+        </a>
+        <a href="#" class="float-social-btn yt" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+        </a>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <a href="#contact" class="floating-chat-btn" aria-label="Chat with us">
+        <i class="fas fa-comments"></i>
+        <span class="chat-badge">1</span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- ============================================================
+         HEADER
+    ============================================================ -->
+    <header class="header" id="top" role="banner">
+
+        <!-- Top Bar -->
+        <div class="header-topbar">
+            <div class="container">
+                <div class="topbar-left">
+                    <span class="topbar-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        Sunday, June 28, 2026
+                    </span>
+                    <span class="topbar-divider">|</span>
+                    <span class="topbar-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        New Delhi, 31°C ☀️
+                    </span>
+                    <span class="topbar-divider">|</span>
+                    <span class="topbar-item topbar-live">
+                        <span class="live-dot"></span>
+                        LIVE COVERAGE
+                    </span>
+                </div>
+                <div class="topbar-right">
+                    <a href="#" class="topbar-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="topbar-social" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="topbar-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="topbar-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <span class="topbar-divider">|</span>
+                    <a href="#" class="topbar-link">E-Paper</a>
+                    <a href="#" class="topbar-link">Podcast</a>
+                    <a href="#newsletter" class="topbar-link">Newsletter</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <div class="header-main">
+            <div class="container">
+
+                <!-- Hamburger Menu Button -->
+                <label for="nav-toggle" class="hamburger-btn" aria-label="Toggle navigation">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </label>
+
+                <!-- Logo -->
+                <a href="#" class="logo" aria-label="NewsWorld Home">
+                    <div class="logo-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-name">News<span class="logo-accent">World</span></span>
+                        <span class="logo-tagline">Truth · Speed · Depth</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search -->
+                <div class="header-search-desktop" role="search">
+                    <input type="text" placeholder="Search breaking news..." aria-label="Search news">
+                    <button type="button" aria-label="Search"><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Search Toggle (Mobile) -->
+                    <label for="search-toggle" class="action-icon-btn" aria-label="Open search">
+                        <i class="fas fa-search"></i>
+                    </label>
+
+                    <!-- Notification Bell -->
+                    <button class="action-icon-btn notification-btn" aria-label="Notifications" type="button">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+
+                    <!-- Dark Mode Toggle -->
+                    <label for="dark-mode-toggle" class="dark-mode-label" aria-label="Toggle dark mode">
+                        <span class="dm-sun"><i class="fas fa-sun"></i></span>
+                        <span class="dm-slider"></span>
+                        <span class="dm-moon"><i class="fas fa-moon"></i></span>
+                    </label>
+
+                    <!-- Login Button -->
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-user"></i> Login
+                    </a>
+
+                    <!-- Subscribe Button -->
+                    <a href="#newsletter" class="btn btn-primary">
+                        <i class="fas fa-crown"></i> Subscribe
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="header-nav" role="navigation" aria-label="Main navigation">
+            <!-- Overlay to close nav on mobile -->
+            <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+                        <div class="nav-menu-inner">
+                <!-- Mobile Nav Header -->
+                <div class="nav-mobile-header">
+                    <span class="nav-mobile-logo">NewsWorld</span>
+                    <label for="nav-toggle" class="nav-close-btn" aria-label="Close menu">
+                        <i class="fas fa-times"></i>
+                    </label>
+                </div>
+
+                <ul class="nav-list" role="list">
+                    <li class="nav-item active"><a href="#" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="#breaking" class="nav-link"><i class="fas fa-bolt"></i> Breaking</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-flag"></i> India</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-globe"></i> World</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-microchip"></i> Technology</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-briefcase"></i> Business</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-heartbeat"></i> Health</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-flask"></i> Science</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <!-- END HEADER -->
+
+    <!-- ============================================================
+         BREAKING NEWS TICKER
+    ============================================================ -->
+    <section class="breaking-news-bar" id="breaking" aria-label="Breaking News">
+        <div class="breaking-label">
+            <span class="breaking-icon"><i class="fas fa-bolt"></i></span>
+            <span class="breaking-text">BREAKING</span>
+        </div>
+        <div class="ticker-wrapper">
+            <div class="ticker-track">
+                <span class="ticker-item">🚨 India successfully launches ISRO's NavIC-2 satellite into geostationary orbit</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">📈 Sensex crosses 85,000 mark for the first time in history — analysts bullish on Q3 outlook</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🏏 India defeats Australia by 47 runs in ICC Champions Trophy semifinal thriller</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🤖 OpenAI announces GPT-5 with multimodal real-time reasoning capabilities</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🌍 G20 Summit 2026: World leaders agree on landmark climate finance deal worth $500 billion</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">💊 WHO approves revolutionary cancer vaccine showing 94% efficacy in Phase 3 trials</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🚀 SpaceX Starship completes first crewed mission to lunar orbit successfully</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">⚡ India achieves 300 GW renewable energy milestone ahead of 2030 target</span>
+                <span class="ticker-sep">•</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="ticker-item">🚨 India successfully launches ISRO's NavIC-2 satellite into geostationary orbit</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">📈 Sensex crosses 85,000 mark for the first time in history — analysts bullish on Q3 outlook</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🏏 India defeats Australia by 47 runs in ICC Champions Trophy semifinal thriller</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🤖 OpenAI announces GPT-5 with multimodal real-time reasoning capabilities</span>
+                <span class="ticker-sep">•</span>
+            </div>
+        </div>
+        <div class="breaking-date">
+            <i class="fas fa-clock"></i> Live
+        </div>
+    </section>
+    <!-- END BREAKING NEWS -->
+
+    <!-- ============================================================
+         HERO SECTION (CSS-Only Carousel)
+    ============================================================ -->
+    <section class="hero-section" aria-label="Featured News">
+        <div class="hero-carousel">
+
+            <!-- SLIDE 1 -->
+            <div class="hero-slide" id="hero-s1">
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80')"></div>
+                <div class="hero-slide-overlay"></div>
+                <div class="hero-slide-content">
+                    <span class="hero-badge badge-tech">
+                        <i class="fas fa-microchip"></i> Technology
+                    </span>
+                    <h1 class="hero-headline">
+                        Artificial Intelligence Rewrites the Rules of Global Education System
+                    </h1>
+                    <p class="hero-desc">
+                        A new wave of AI-powered learning platforms is transforming classrooms across 120 countries, offering personalised curricula and real-time assessments that adapt to each student's pace.
+                    </p>
+                    <div class="hero-meta">
+                        <span><i class="fas fa-user"></i> Priya Sharma</span>
+                        <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                        <span><i class="fas fa-eye"></i> 48.2K views</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary btn-lg">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </a>
+                        <a href="#latest" class="btn btn-outline-white btn-lg">
+                            <i class="fas fa-newspaper"></i> Latest News
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="hero-slide" id="hero-s2">
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1600&q=80')"></div>
+                <div class="hero-slide-overlay"></div>
+                <div class="hero-slide-content">
+                    <span class="hero-badge badge-sports">
+                        <i class="fas fa-futbol"></i> Sports
+                    </span>
+                    <h1 class="hero-headline">
+                        India Storms into ICC Champions Trophy Final with Historic Win Over Australia
+                    </h1>
+                    <p class="hero-desc">
+                        Rohit Sharma's men delivered a masterclass in pressure cricket, chasing 287 in a nail-biting finish at the iconic Melbourne Cricket Ground in front of 90,000 fans.
+                    </p>
+                    <div class="hero-meta">
+                        <span><i class="fas fa-user"></i> Arjun Mehta</span>
+                        <span><i class="fas fa-clock"></i> 4 hours ago</span>
+                        <span><i class="fas fa-eye"></i> 1.2M views</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary btn-lg">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </a>
+                        <a href="#latest" class="btn btn-outline-white btn-lg">
+                            <i class="fas fa-newspaper"></i> Latest News
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="hero-slide" id="hero-s3">
+            Share" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="card-date"><i class="fas fa-calendar"></i> Jun 28, 2026</span>
+                            <span class="card-read-time"><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">India's Semiconductor Revolution: How ₹76,000 Crore Plan is Building Chip Factories Across 6 States</a>
+                        </h3>
+                        <p class="card-desc">India's ambitious semiconductor mission is gaining momentum as fab facilities in Gujarat, Tamil Nadu, and Telangana begin production, positioning the country as Asia's next chip powerhouse.</p>
+                        <div class="card-footer">
+                            <div class="card-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt="Author" class="author-avatar" loading="lazy">
+                                <span class="author-name">Rahul Verma</span>
+                            </div>
+                            <div class="card-stats">
+                                <span><i class="fas fa-eye"></i> 42K</span>
+                                <span><i class="fas fa-heart"></i> 1.2K</span>
+                            </div>
+                        </div>
+                        <a href="#" class="card-read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="news-card" aria-label="News article">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80"
+                             alt="Sports news" class="card-img" loading="lazy">
+                        <span class="card-badge badge-sports">Sports</span>
+                        <div class="card-overlay-actions">
+                            <button class="card-action-btn" aria-label="Bookmark"><i class="fas fa-bookmark"></i></button>
+                            <button class="card-action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="card-date"><i class="fas fa-calendar"></i> Jun 28, 2026</span>
+                            <span class="card-read-time"><i class="fas fa-clock"></i> 3 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">Virat Kohli Becomes First Cricketer to Score 15,000 ODI Runs in Style</a>
+                        </h3>
+                        <p class="card-desc">The legendary batter achieved the milestone with a stunning century against England, cementing his place as the greatest ODI batter of all time.</p>
+                        <div class="card-footer">
+                            <div class="card-author">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&q=80" alt="Author" class="author-avatar" loading="lazy">
+                                <span class="author-name">Arjun Mehta</span>
+                            </div>
+                            <div class="card-stats">
+                                <span><i class="fas fa-eye"></i> 1.2M</span>
+                                <span><i class="fas fa-heart"></i> 98K</span>
+                            </div>
+                        </div>
+                        <a href="#" class="card-read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="news-card" aria-label="News article">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80"
+                             alt="Health news" class="card-img" loading="lazy">
+                        <span class="card-badge badge-health">Health</span>
+                        <div class="card-overlay-actions">
+                            <button class="card-action-btn" aria-label="Bookmark"><i class="fas fa-bookmark"></i></button>
+                            <button class="card-action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="card-date"><i class="fas fa-calendar"></i> Jun 27, 2026</span>
+                            <span class="card-read-time"><i class="fas fa-clock"></i> 4 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">WHO Approves World's First Universal Cancer Vaccine with 94% Efficacy Rate</a>
+                        </h3>
+                        <p class="card-desc">Scientists at Oxford and BioNTech have developed an mRNA-based vaccine effective against 12 types of cancer, hailed as the biggest medical breakthrough of the decade.</p>
+                        <div class="card-footer">
+                            <div class="card-author">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&q=80" alt="Author" class="author-avatar" loading="lazy">
+                                <span class="author-name">Dr. Meera Pillai</span>
+                            </div>
+                            <div class="card-stats">
+                                <span><i class="fas fa-eye"></i> 856K</span>
+                                <span><i class="fas fa-heart"></i> 45K</span>
+                            </div>
+                        </div>
+                        <a href="#" class="card-read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="news-card" aria-label="News article">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80"
+                             alt="Business news" class="card-img" loading="lazy">
+                        <span class="card-badge badge-business">Business</span>
+                        <div class="card-overlay-actions">
+                            <button class="card-action-btn" aria-label="Bookmark"><i class="fas fa-bookmark"></i></button>
+                            <button class="card-action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="card-date"><i class="fas fa-calendar"></i> Jun 27, 2026</span>
+                            <span class="card-read-time"><i class="fas fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">Sensex Shatters 85,000 Barrier: India Now World's 4th Largest Stock Market</a>
+                        </h3>
+                        <p class="card-desc">Fuelled by record FII inflows and robust corporate earnings, the Bombay Stock Exchange crossed a historic milestone as India's market cap surpasses $5 trillion.</p>
+                        <div class="card-footer">
+                            <div class="card-author">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&q=80" alt="Author" class="author-avatar" loading="lazy">
+                                <span class="author-name">Sanjay Gupta</span>
+                            </div>
+                            <div class="card-stats">
+                                <span><i class="fas fa-eye"></i> 320K</span>
+                                <span><i class="fas fa-heart"></i> 18K</span>
+                            </div>
+                        </div>
+                        <a href="#" class="card-read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article class="news-card" aria-label="News article">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=600&q=80"
+                             alt="Science news" class="card-img" loading="lazy">
+                        <span class="card-badge badge-science">Science</span>
+                        <div class="card-overlay-actions">
+                            <button class="card-action-btn" aria-label="Bookmark"><i class="fas fa-bookmark"></i></button>
+                            <button class="card-action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="card-date"><i class="fas fa-calendar"></i> Jun 26, 2026</span>
+                            <span class="card-read-time"><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">NASA's James Webb Telescope Discovers Water on Earth-Like Exoplanet 40 Light Years Away</a>
+                        </h3>
+                        <p class="card-desc">In a landmark discovery, astronomers confirm the presence of liquid water and oxygen signatures on exoplanet K2-18c, reigniting the search for extraterrestrial life.</p>
+                        <div class="card-footer">
+                            <div class="card-author">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&q=80" alt="Author" class="author-avatar" loading="lazy">
+                                <span class="author-name">Dr. Ananya Roy</span>
+                            </div>
+                            <div class="card-stats">
+                                <span><i class="fas fa-eye"></i> 2.1M</span>
+                                <span><i class="fas fa-heart"></i> 156K</span>
+                            </div>
+                        </div>
+                        <a href="#" class="card-read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article class="news-card" aria-label="News article">
+                    <div class="card-image-wrap">
+                                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-sports">
+                    <div class="cat-icon"><i class="fas fa-futbol"></i></div>
+                    <h3 class="cat-name">Sports</h3>
+                    <span class="cat-count">2,104 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-technology">
+                    <div class="cat-icon"><i class="fas fa-microchip"></i></div>
+                    <h3 class="cat-name">Technology</h3>
+                    <span class="cat-count">1,567 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-entertainment">
+                    <div class="cat-icon"><i class="fas fa-film"></i></div>
+                    <h3 class="cat-name">Entertainment</h3>
+                    <span class="cat-count">874 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-education">
+                    <div class="cat-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="cat-name">Education</h3>
+                    <span class="cat-count">432 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-health">
+                    <div class="cat-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="cat-name">Health</h3>
+                    <span class="cat-count">763 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-travel">
+                    <div class="cat-icon"><i class="fas fa-plane"></i></div>
+                    <h3 class="cat-name">Travel</h3>
+                    <span class="cat-count">318 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-science">
+                    <div class="cat-icon"><i class="fas fa-flask"></i></div>
+                    <h3 class="cat-name">Science</h3>
+                    <span class="cat-count">589 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-lifestyle">
+                    <div class="cat-icon"><i class="fas fa-coffee"></i></div>
+                    <h3 class="cat-name">Lifestyle</h3>
+                    <span class="cat-count">245 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-environment">
+                    <div class="cat-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 class="cat-name">Environment</h3>
+                    <span class="cat-count">412 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+                <a href="#" class="cat-card cat-finance">
+                    <div class="cat-icon"><i class="fas fa-coins"></i></div>
+                    <h3 class="cat-name">Finance</h3>
+                    <span class="cat-count">698 Articles</span>
+                    <div class="cat-hover-overlay"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- END CATEGORIES -->
+
+    <!-- ============================================================
+         TRENDING NEWS
+    ============================================================ -->
+    <section class="section trending-section" aria-labelledby="trending-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <span class="section-label">Hot Right Now</span>
+                    <h2 class="section-title" id="trending-heading">
+                        <i class="fas fa-fire"></i> Trending News
+                    </h2>
+                </div>
+                <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="trending-grid">
+
+                <article class="trending-card">
+                    <div class="trending-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&q=80" alt="Trending" class="trending-img" loading="lazy">
+                        <span class="trending-badge"><i class="fas fa-fire"></i> Trending</span>
+                        <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+                    </div>
+                    <div class="trending-body">
+                        <span class="trending-cat">Technology</span>
+                        <h3 class="trending-title"><a href="#">GPT-5 Passes Bar Exam, Medical Boards & IIT-JEE with Near-Perfect Scores</a></h3>
+                        <div class="trending-stats">
+                            <span><i class="fas fa-eye"></i> 5.4M</span>
+                            <span><i class="fas fa-heart"></i> 342K</span>
+                            <span><i class="fas fa-comment"></i> 18.2K</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="trending-card">
+                    <div class="trending-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=400&q=80" alt="Trending" class="trending-img" loading="lazy">
+                        <span class="trending-badge"><i class="fas fa-fire"></i> Trending</span>
+                    </div>
+                    <div class="trending-body">
+                        <span class="trending-cat">Sports</span>
+                        <h3 class="trending-title"><a href="#">India vs Pakistan Final Confirmed: Tickets Sold Out in 4 Minutes Flat</a></h3>
+                        <div class="trending-stats">
+                            <span><i class="fas fa-eye"></i> 8.9M</span>
+                            <span><i class="fas fa-heart"></i> 1.2M</span>
+                            <span><i class="fas fa-comment"></i> 94K</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="trending-card">
+                    <div class="trending-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80" alt="Trending" class="trending-img" loading="lazy">
+                        <span class="trending-badge"><i class="fas fa-fire"></i> Trending</span>
+                    </div>
+                    <div class="trending-body">
+                        <span class="trending-cat">Business</span>
+                        <h3 class="trending-title"><a href="#">Reliance Jio Launches 6G Service in 50 Cities — Speeds Hit 10 Gbps</a></h3>
+                        <div class="trending-stats">
+                            <span><i class="fas fa-eye"></i> 3.1M</span>
+                            <span><i class="fas fa-heart"></i> 210K</span>
+                            <span><i class="fas fa-comment"></i> 31K</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="trending-card">
+                    <div class="trending-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&q=80" alt="Trending" class="trending-img" loading="lazy">
+                        <span class="trending-badge"><i class="fas fa-fire"></i> Trending</span>
+                    </div>
+                    <div class="trending-body">
+                        <span class="trending-cat">Health</span>
+                        <h3 class="trending-title"><a href="#">Breakthrough Drug Reverses Alzheimer's Symptoms in 89% of Trial Patients</a></h3>
+                        <div class="trending-stats">
+                            <span><i class="fas fa-eye"></i> 4.7M</span>
+                            <span><i class="fas fa-heart"></i> 389K</span>
+                            <span><i class="fas fa-comment"></i> 42K</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    <!-- END TRENDING -->
+
+    <!-- ============================================================
+         LATEST NEWS + SIDEBAR
+    ============================================================ -->
+    <section class="section latest-section" id="latest" aria-labelledby="latest-heading">
+        <div class="container">
+            <div class="content-sidebar-layout">
+
+                <!-- MAIN CONTENT: Latest News -->
+                <main class="main-content" role="main">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <span class="section-label">Just In</span>
+                            <h2 class="section-title" id="latest-heading">
+                                <i class="fas fa-newspaper"></i> Latest News
+                            </h2>
+                        </div>
+                        <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="latest-list">
+
+                        <!-- Latest Article 1 -->
+                        <article class="latest-article">
+                            <div class="latest-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&q=80" alt="Latest" class="latest-img" loading="lazy">
+                                <span class="latest-cat-badge badge-tech">Tech</span>
+                            </div>
+                            <div class="latest-body">
+                                <h3 class="latest-title"><a href="#">India's UPI Crosses 20 Billion Monthly Transactions, Eyes Global Expansion to 50 Nations</a></h3>
+                                <div class="latest-meta">
+                                    <span><i class="fas fa-user"></i> Rahul Verma</span>
+                                    <span><i class="fas fa-clock"></i> 30 min ago</span>
+                                    <span><i class="fas fa-book-open"></i> 3 min read</span>
+                                </div>
+                                <p class="latest-desc">The National Payments Corporation of India announced record-breaking transaction volumes as UPI expands to Southeast Asia, Middle East, and Europe.</p>
+                                <a href="#" class="latest-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Latest Article 2 -->
+                        <article class="latest-article">
+                            <div class="latest-img-wrap">
+                                                                  of the Sun's corona, providing unprecedented data on solar wind patterns affecting Earth's magnetosphere.</p>
+                                <a href="#" class="latest-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Latest Article 5 -->
+                        <article class="latest-article">
+                            <div class="latest-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=300&q=80" alt="Latest" class="latest-img" loading="lazy">
+                                <span class="latest-cat-badge badge-politics">Politics</span>
+                            </div>
+                            <div class="latest-body">
+                                <h3 class="latest-title"><a href="#">Election Commission Announces Dates for 5 State Assembly Elections in October 2026</a></h3>
+                                <div class="latest-meta">
+                                    <span><i class="fas fa-user"></i> Priya Sharma</span>
+                                    <span><i class="fas fa-clock"></i> 4 hrs ago</span>
+                                    <span><i class="fas fa-book-open"></i> 4 min read</span>
+                                </div>
+                                <p class="latest-desc">The Election Commission of India announced poll schedules for Bihar, Rajasthan, Odisha, Jharkhand, and Haryana, setting the stage for high-stakes electoral battles.</p>
+                                <a href="#" class="latest-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Latest Article 6 -->
+                        <article class="latest-article">
+                            <div class="latest-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Latest" class="latest-img" loading="lazy">
+                                <span class="latest-cat-badge badge-health">Health</span>
+                            </div>
+                            <div class="latest-body">
+                                <h3 class="latest-title"><a href="#">India Achieves Zero Malaria Deaths for First Time Since Independence</a></h3>
+                                <div class="latest-meta">
+                                    <span><i class="fas fa-user"></i> Dr. Meera Pillai</span>
+                                    <span><i class="fas fa-clock"></i> 5 hrs ago</span>
+                                    <span><i class="fas fa-book-open"></i> 3 min read</span>
+                                </div>
+                                <p class="latest-desc">The Ministry of Health confirmed India has achieved zero malaria deaths in 2025–26, a monumental public health victory attributed to nationwide eradication campaigns.</p>
+                                <a href="#" class="latest-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Latest Article 7 -->
+                        <article class="latest-article">
+                            <div class="latest-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=300&q=80" alt="Latest" class="latest-img" loading="lazy">
+                                <span class="latest-cat-badge badge-tech">Tech</span>
+                            </div>
+                            <div class="latest-body">
+                                <h3 class="latest-title"><a href="#">Meta's AR Glasses Orion 2 Goes on Sale in India at ₹45,000 — All Features Explained</a></h3>
+                                <div class="latest-meta">
+                                    <span><i class="fas fa-user"></i> Vikram Singh</span>
+                                    <span><i class="fas fa-clock"></i> 6 hrs ago</span>
+                                    <span><i class="fas fa-book-open"></i> 5 min read</span>
+                                </div>
+                                <p class="latest-desc">Meta's second-generation augmented reality glasses feature a 70-degree field of view, 8-hour battery, and seamless integration with WhatsApp and Instagram.</p>
+                                <a href="#" class="latest-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Latest Article 8 -->
+                        <article class="latest-article">
+                            <div class="latest-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=300&q=80" alt="Latest" class="latest-img" loading="lazy">
+                                <span class="latest-cat-badge badge-world">World</span>
+                            </div>
+                            <div class="latest-body">
+                                <h3 class="latest-title"><a href="#">Amazon Rainforest Sees Record Recovery — 2 Million Hectares Reforested in 2025</a></h3>
+                                <div class="latest-meta">
+                                    <span><i class="fas fa-user"></i> Leena Mathur</span>
+                                    <span><i class="fas fa-clock"></i> 7 hrs ago</span>
+                                    <span><i class="fas fa-book-open"></i> 4 min read</span>
+                                </div>
+                                <p class="latest-desc">Brazil's aggressive reforestation policy, backed by $12 billion in international funding, has resulted in the largest single-year forest recovery in recorded history.</p>
+                                <a href="#" class="latest-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                    </div><!-- end latest-list -->
+
+                    <!-- Pagination -->
+                    <div class="pagination" aria-label="Page navigation">
+                        <a href="#" class="page-btn page-prev" aria-label="Previous page"><i class="fas fa-chevron-left"></i></a>
+                        <a href="#" class="page-btn active" aria-current="page">1</a>
+                        <a href="#" class="page-btn">2</a>
+                        <a href="#" class="page-btn">3</a>
+                        <span class="page-ellipsis">...</span>
+                        <a href="#" class="page-btn">12</a>
+                        <a href="#" class="page-btn page-next" aria-label="Next page"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+
+                </main><!-- end main-content -->
+
+                <!-- ============================================================
+                     SIDEBAR
+                ============================================================ -->
+                <aside class="sidebar" role="complementary" aria-label="Sidebar">
+
+                    <!-- Search Widget -->
+                    <div class="sidebar-widget widget-search">
+                        <h3 class="widget-title"><i class="fas fa-search"></i> Search News</h3>
+                        <div class="widget-search-form">
+                            <input type="text" placeholder="Search articles..." aria-label="Search articles">
+                            <button type="button" aria-label="Search"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Popular Posts Widget -->
+                    <div class="sidebar-widget widget-popular">
+                        <h3 class="widget-title"><i class="fas fa-trophy"></i> Popular Posts</h3>
+                        <ul class="popular-list">
+                            <li class="popular-item">
+                                <span class="popular-num">01</span>
+                                <div class="popular-content">
+                                    <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=80&q=80" alt="Popular" class="popular-thumb" loading="lazy">
+                                    <div>
+                                        <a href="#" class="popular-title">India vs Pakistan Final: Complete Match Preview & Predictions</a>
+                                        <span class="popular-meta"><i class="fas fa-eye"></i> 8.9M views</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="popular-item">
+                                <span class="popular-num">02</span>
+                                <div class="popular-content">
+                                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=80&q=80" alt="Popular" class="popular-thumb" loading="lazy">
+                                    <div>
+                                        <a href="#" class="popular-title">GPT-5 vs Gemini Ultra 2: The Ultimate AI Showdown</a>
+                                        <span class="popular-meta"><i class="fas fa-eye"></i> 5.4M views</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="popular-item">
+                                <span class="popular-num">03</span>
+                                <div class="popular-content">
+                                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=80&q=80" alt="Popular" class="popular-thumb" loading="lazy">
+                                    <div>
+                                        <a href="#" class="popular-title">Cancer Vaccine: Full Breakdown of How It Works</a>
+                                        <span class="popular-meta"><i class="fas fa-eye"></i> 4.8M views</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="popular-item">
+                                <span class="popular-num">04</span>
+                                <div class="popular-content">
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=80&q=80" alt="Popular" class="popular-thumb" loading="lazy">
+                                    <div>
+                                        <a href="#" class="popular-title">Sensex at 85,000: What It Means for Your Investments</a>
+                                        <span class="popular-meta"><i class="fas fa-eye"></i> 3.2M views</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="popular-item">
+                                <span class="popular-num">05</span>
+                                <div class="popular-content">
+                                                            <a href="#" class="social-card social-li" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                                <div>
+                                    <span class="social-count">560K</span>
+                                    <span class="social-label">Connections</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Weather Widget -->
+                    <div class="sidebar-widget widget-weather">
+                        <h3 class="widget-title"><i class="fas fa-cloud-sun"></i> Today's Weather</h3>
+                        <div class="weather-card">
+                            <div class="weather-main">
+                                <div class="weather-icon-wrap">
+                                    <i class="fas fa-sun weather-sun"></i>
+                                </div>
+                                <div class="weather-info">
+                                    <span class="weather-temp">31°C</span>
+                                    <span class="weather-desc">Partly Sunny</span>
+                                    <span class="weather-loc"><i class="fas fa-map-marker-alt"></i> New Delhi, IN</span>
+                                </div>
+                            </div>
+                            <div class="weather-details">
+                                <div class="weather-detail-item">
+                                    <i class="fas fa-tint"></i>
+                                    <span>Humidity</span>
+                                    <strong>68%</strong>
+                                </div>
+                                <div class="weather-detail-item">
+                                    <i class="fas fa-wind"></i>
+                                    <span>Wind</span>
+                                    <strong>14 km/h</strong>
+                                </div>
+                                <div class="weather-detail-item">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Visibility</span>
+                                    <strong>8 km</strong>
+                                </div>
+                                <div class="weather-detail-item">
+                                    <i class="fas fa-compress-arrows-alt"></i>
+                                    <span>Pressure</span>
+                                    <strong>1012 hPa</strong>
+                                </div>
+                            </div>
+                            <div class="weather-forecast">
+                                <div class="forecast-day">
+                                    <span>Mon</span>
+                                    <i class="fas fa-cloud-sun"></i>
+                                    <span>33°</span>
+                                </div>
+                                <div class="forecast-day">
+                                    <span>Tue</span>
+                                    <i class="fas fa-cloud-showers-heavy"></i>
+                                    <span>28°</span>
+                                </div>
+                                <div class="forecast-day">
+                                    <span>Wed</span>
+                                    <i class="fas fa-sun"></i>
+                                    <span>35°</span>
+                                </div>
+                                <div class="forecast-day">
+                                    <span>Thu</span>
+                                    <i class="fas fa-cloud"></i>
+                                    <span>30°</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Comments Widget -->
+                    <div class="sidebar-widget widget-comments">
+                        <h3 class="widget-title"><i class="fas fa-comments"></i> Recent Comments</h3>
+                        <ul class="recent-comments-list">
+                            <li class="recent-comment-item">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&q=80" alt="User" class="comment-avatar" loading="lazy">
+                                <div class="comment-body">
+                                    <span class="comment-author">Rohit K.</span>
+                                    <p class="comment-text">"This is the most comprehensive coverage I've seen. Brilliant journalism!"</p>
+                                    <span class="comment-time">2 hrs ago</span>
+                                </div>
+                            </li>
+                            <li class="recent-comment-item">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&q=80" alt="User" class="comment-avatar" loading="lazy">
+                                <div class="comment-body">
+                                    <span class="comment-author">Sneha M.</span>
+                                    <p class="comment-text">"The cancer vaccine story gave me so much hope. Thank you NewsWorld!"</p>
+                                    <span class="comment-time">4 hrs ago</span>
+                                </div>
+                            </li>
+                            <li class="recent-comment-item">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&q=80" alt="User" class="comment-avatar" loading="lazy">
+                                <div class="comment-body">
+                                    <span class="comment-author">Aditya P.</span>
+                                    <p class="comment-text">"Sensex at 85K! What a time to be alive. Great analysis as always."</p>
+                                    <span class="comment-time">6 hrs ago</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tags Cloud Widget -->
+                    <div class="sidebar-widget widget-tags">
+                        <h3 class="widget-title"><i class="fas fa-tags"></i> Tags</h3>
+                        <div class="tags-cloud">
+                            <a href="#" class="tag-item">AI</a>
+                            <a href="#" class="tag-item tag-hot">Cricket</a>
+                            <a href="#" class="tag-item">Technology</a>
+                            <a href="#" class="tag-item">Startup</a>
+                            <a href="#" class="tag-item tag-hot">Budget</a>
+                            <a href="#" class="tag-item">Education</a>
+                            <a href="#" class="tag-item">Health</a>
+                            <a href="#" class="tag-item tag-hot">Politics</a>
+                            <a href="#" class="tag-item">Climate</a>
+                            <a href="#" class="tag-item">Space</a>
+                            <a href="#" class="tag-item">Crypto</a>
+                            <a href="#" class="tag-item">EV</a>
+                            <a href="#" class="tag-item tag-hot">ISRO</a>
+                            <a href="#" class="tag-item">Finance</a>
+                            <a href="#" class="tag-item">Olympics</a>
+                        </div>
+                    </div>
+
+                </aside><!-- end sidebar -->
+
+            </div><!-- end content-sidebar-layout -->
+        </div>
+    </section>
+    <!-- END LATEST + SIDEBAR -->
+
+    <!-- ============================================================
+         VIDEO NEWS SECTION
+    ============================================================ -->
+    <section class="section video-section" aria-labelledby="video-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <span class="section-label">Watch Now</span>
+                    <h2 class="section-title" id="video-heading">
+                        <i class="fas fa-play-circle"></i> Video News
+                    </h2>
+                </div>
+                <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="video-grid">
+
+                <!-- Video 1 — Featured -->
+                <div class="video-card video-card-large">
+                    <div class="video-thumb-wrap">
+                        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=700&q=80" alt="Video thumbnail" class="video-thumb" loading="lazy">
+                        <div class="video-play-btn" aria-label="Play video">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">12:34</span>
+                        <span class="video-trending-badge"><i class="fas fa-fire"></i> Trending</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-cat">Sports</span>
+                        <h3 class="video-title">India vs Australia: Full Match Highlights — Champions Trophy Semifinal 2026</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 4.2M views</span>
+                            <span><i class="fas fa-clock"></i> 3 hrs ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-card">
+                    <div class="video-thumb-wrap">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80" alt="Video thumbnail" class="video-thumb" loading="lazy">
+                        <div class="video-play-btn" aria-label="Play video"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">08:15</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-cat">Technology</span>
+                        <h3 class="video-title">GPT-5 Live Demo: Watch AI Solve IIT-JEE in Real Time</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 2.8M views</span>
+                            <span><i class="fas fa-clock"></i> 5 hrs ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-card">
+                    <div class="video-thumb-wrap">
+                                                  international order.</p>
+                        <div class="editor-meta">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&q=80" alt="Author" class="editor-avatar" loading="lazy">
+                            <div>
+                                <span class="editor-author-name">Kavya Nair</span>
+                                <span class="editor-author-role">Senior World Affairs Correspondent</span>
+                            </div>
+                            <span class="editor-read-time"><i class="fas fa-clock"></i> 12 min read</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Read Full Analysis <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <div class="editors-side-list">
+
+                    <article class="editor-side-card">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=150&q=80" alt="Editor's Choice" class="editor-side-img" loading="lazy">
+                        <div class="editor-side-body">
+                            <span class="editor-cat badge-tech">Tech</span>
+                            <h4 class="editor-side-title"><a href="#">Why India's Digital Public Infrastructure Is Being Copied by 50 Nations</a></h4>
+                            <div class="editor-side-meta">
+                                <span><i class="fas fa-user"></i> Rahul Verma</span>
+                                <span><i class="fas fa-clock"></i> 8 min</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="editor-side-card">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=150&q=80" alt="Editor's Choice" class="editor-side-img" loading="lazy">
+                        <div class="editor-side-body">
+                            <span class="editor-cat badge-business">Business</span>
+                            <h4 class="editor-side-title"><a href="#">Startup Unicorn Count: India Now Has More Than USA for the First Time</a></h4>
+                            <div class="editor-side-meta">
+                                <span><i class="fas fa-user"></i> Sanjay Gupta</span>
+                                <span><i class="fas fa-clock"></i> 6 min</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="editor-side-card">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=150&q=80" alt="Editor's Choice" class="editor-side-img" loading="lazy">
+                        <div class="editor-side-body">
+                            <span class="editor-cat badge-health">Health</span>
+                            <h4 class="editor-side-title"><a href="#">The Longevity Revolution: Scientists Find Genes That Could Extend Life to 150 Years</a></h4>
+                            <div class="editor-side-meta">
+                                <span><i class="fas fa-user"></i> Dr. Meera Pillai</span>
+                                <span><i class="fas fa-clock"></i> 10 min</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="editor-side-card">
+                        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=150&q=80" alt="Editor's Choice" class="editor-side-img" loading="lazy">
+                        <div class="editor-side-body">
+                            <span class="editor-cat badge-science">Science</span>
+                            <h4 class="editor-side-title"><a href="#">Nuclear Fusion: The Breakthrough That Could End the Energy Crisis Forever</a></h4>
+                            <div class="editor-side-meta">
+                                <span><i class="fas fa-user"></i> Dr. Ananya Roy</span>
+                                <span><i class="fas fa-clock"></i> 9 min</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div><!-- end editors-side-list -->
+            </div><!-- end editors-grid -->
+        </div>
+    </section>
+    <!-- END EDITOR'S CHOICE -->
+
+    <!-- ============================================================
+         TOP STORIES CAROUSEL (CSS-Only)
+    ============================================================ -->
+    <section class="section top-stories-section" aria-labelledby="top-stories-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <span class="section-label">Must Read</span>
+                    <h2 class="section-title" id="top-stories-heading">
+                        <i class="fas fa-crown"></i> Top Stories
+                    </h2>
+                </div>
+            </div>
+            <div class="top-stories-carousel">
+
+                <!-- Story 1 -->
+                <div class="top-story-slide" id="ts1">
+                    <div class="top-story-inner">
+                        <div class="top-story-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700&q=80" alt="Top Story" class="top-story-img" loading="lazy">
+                        </div>
+                        <div class="top-story-content">
+                            <span class="top-story-num">01 / 03</span>
+                            <span class="top-story-cat badge-tech">Technology</span>
+                            <h2 class="top-story-title">The Age of Artificial General Intelligence: Are We 5 Years Away from Changing Everything?</h2>
+                            <p class="top-story-desc">Leading AI researchers from DeepMind, OpenAI, and Anthropic converge on a startling consensus — AGI may arrive far sooner than previously thought, and humanity must prepare now.</p>
+                            <div class="top-story-meta">
+                                <span><i class="fas fa-user"></i> Vikram Singh</span>
+                                <span><i class="fas fa-calendar"></i> Jun 28, 2026</span>
+                                <span><i class="fas fa-clock"></i> 15 min read</span>
+                            </div>
+                            <a href="#" class="btn btn-primary btn-lg">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="top-story-slide" id="ts2">
+                    <div class="top-story-inner">
+                        <div class="top-story-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&q=80" alt="Top Story" class="top-story-img" loading="lazy">
+                        </div>
+                        <div class="top-story-content">
+                            <span class="top-story-num">02 / 03</span>
+                            <span class="top-story-cat badge-business">Business</span>
+                            <h2 class="top-story-title">India's $10 Trillion Economy Dream: The Roadmap, the Risks, and the Reality</h2>
+                            <p class="top-story-desc">As India races toward becoming the world's third-largest economy, economists debate whether the ambitious $10 trillion target by 2035 is achievable — and what structural reforms are still needed.</p>
+                            <div class="top-story-meta">
+                                <span><i class="fas fa-user"></i> Sanjay Gupta</span>
+                                <span><i class="fas fa-calendar"></i> Jun 27, 2026</span>
+                                <span><i class="fas fa-clock"></i> 18 min read</span>
+                            </div>
+                            <a href="#" class="btn btn-primary btn-lg">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="top-story-slide" id="ts3">
+                    <div class="top-story-inner">
+                        <div class="top-story-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=700&q=80" alt="Top Story" class="top-story-img" loading="lazy">
+                        </div>
+                        <div class="top-story-content">
+                            <span class="top-story-num">03 / 03</span>
+                            <span class="top-story-cat badge-science">Science</span>
+                            <h2 class="top-story-title">Earth 2.0: How Scientists Plan to Terraform Mars Within the Next 100 Years</h2>
+                            <p class="top-story-desc">A bold new paper from MIT and the European Space Agency outlines a credible 100-year plan to make Mars habitable, combining nuclear heating, engineered microbes, and magnetic field generation.</p>
+                            <div class="top-story-meta">
+                                <span><i class="fas fa-user"></i> Dr. Ananya Roy</span>
+                                <span><i class="fas fa-calendar"></i> Jun 26, 2026</span>
+                                <span><i class="fas fa-clock"></i> 20 min read</span>
+                            </div>
+                            <a href="#" class="btn btn-primary btn-lg">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="top-story-controls">
+                    <label for="top-1" class="top-story-dot" aria-label="Story 1"></label>
+                    <label for="top-2" class="top-story-dot" aria-label="Story 2"></label>
+                    <label for="top-3" class="top-story-dot" aria-label="Story 3"></label>
+                </div>
+                <label for="top-3" class="top-story-arrow top-story-prev"><i class="fas fa-chevron-left"></i></label>
+                <label for="top-2" class="top-story-arrow top-story-next"><i class="fas fa-chevron-right"></i></label>
+
+            </div>
+        </div>
+    </section>
+    <!-- END TOP STORIES -->
+
+    <!-- ============================================================
+         PHOTO GALLERY (CSS-Only Lightbox via :target)
+    ============================================================ -->
+    <section class="section gallery-section" aria-labelledby="gallery-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <span class="section-label">In Focus</span>
+                    <h2 class="section-title" id="gallery-heading">
+                        <i class="fas fa-camera"></i> Photo Gallery
+                    </h2>
+                </div>
+                <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Lightbox Overlays -->
+            <div class="lightbox-overlay" id="gallery-1">
+                <label for="lb-none" class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></label>
+                <div class="lightbox-content">
+                                              class="fas fa-chevron-left"></i></label>
+                    <label for="lb-5" class="lightbox-nav lightbox-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></label>
+            </div>
+
+            <div class="lightbox-overlay" id="gallery-5">
+                <label for="lb-none" class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></label>
+                <div class="lightbox-content">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=90" alt="Gallery photo 5" loading="lazy">
+                    <div class="lightbox-caption">
+                        <span class="lb-cat badge-health">Health</span>
+                        <p>Scientists at Oxford University display the vials of the world's first universal cancer vaccine approved by WHO.</p>
+                    </div>
+                </div>
+                <label for="lb-4" class="lightbox-nav lightbox-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></label>
+                <label for="lb-6" class="lightbox-nav lightbox-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></label>
+            </div>
+
+            <div class="lightbox-overlay" id="gallery-6">
+                <label for="lb-none" class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></label>
+                <div class="lightbox-content">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&q=90" alt="Gallery photo 6" loading="lazy">
+                    <div class="lightbox-caption">
+                        <span class="lb-cat badge-tech">Technology</span>
+                        <p>OpenAI CEO unveils GPT-5 at a packed press conference in San Francisco, marking a new era in AI.</p>
+                    </div>
+                </div>
+                <label for="lb-5" class="lightbox-nav lightbox-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></label>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <a href="#gallery-1" class="gallery-item gallery-item-lg" aria-label="Open photo 1">
+                    <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=700&q=80" alt="Sports" class="gallery-img" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <i class="fas fa-expand-alt"></i>
+                        <span>India's Champions Trophy Celebration</span>
+                    </div>
+                    <span class="gallery-cat badge-sports">Sports</span>
+                </a>
+
+                <a href="#gallery-2" class="gallery-item" aria-label="Open photo 2">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80" alt="Technology" class="gallery-img" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <i class="fas fa-expand-alt"></i>
+                        <span>ISRO NavIC-2 Launch</span>
+                    </div>
+                    <span class="gallery-cat badge-tech">Technology</span>
+                </a>
+
+                <a href="#gallery-3" class="gallery-item" aria-label="Open photo 3">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="World" class="gallery-img" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <i class="fas fa-expand-alt"></i>
+                        <span>G20 Summit 2026</span>
+                    </div>
+                    <span class="gallery-cat badge-world">World</span>
+                </a>
+
+                <a href="#gallery-4" class="gallery-item" aria-label="Open photo 4">
+                    <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=400&q=80" alt="Science" class="gallery-img" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <i class="fas fa-expand-alt"></i>
+                        <span>James Webb Deep Field</span>
+                    </div>
+                    <span class="gallery-cat badge-science">Science</span>
+                </a>
+
+                <a href="#gallery-5" class="gallery-item" aria-label="Open photo 5">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80" alt="Health" class="gallery-img" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <i class="fas fa-expand-alt"></i>
+                        <span>Cancer Vaccine Breakthrough</span>
+                    </div>
+                    <span class="gallery-cat badge-health">Health</span>
+                </a>
+
+                <a href="#gallery-6" class="gallery-item" aria-label="Open photo 6">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&q=80" alt="Technology" class="gallery-img" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <i class="fas fa-expand-alt"></i>
+                        <span>GPT-5 Unveiled</span>
+                    </div>
+                    <span class="gallery-cat badge-tech">Technology</span>
+                </a>
+            </div><!-- end gallery-grid -->
+
+        </div>
+    </section>
+    <!-- END GALLERY -->
+
+    <!-- ============================================================
+         LIVE STATS COUNTER BANNER
+    ============================================================ -->
+    <section class="stats-banner" aria-label="Site statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-newspaper"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" data-target="124500">124,500+</span>
+                        <span class="stat-label">Articles Published</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" data-target="8200000">8.2M+</span>
+                        <span class="stat-label">Monthly Readers</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" data-target="190">190+</span>
+                        <span class="stat-label">Countries Reached</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" data-target="47">47</span>
+                        <span class="stat-label">Journalism Awards</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" data-target="320">320+</span>
+                        <span class="stat-label">Expert Reporters</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END STATS -->
+
+    <!-- ============================================================
+         NEWSLETTER SECTION
+    ============================================================ -->
+    <section class="newsletter-section" aria-labelledby="newsletter-heading">
+        <div class="newsletter-bg-shapes">
+            <div class="nl-shape nl-shape-1"></div>
+            <div class="nl-shape nl-shape-2"></div>
+            <div class="nl-shape nl-shape-3"></div>
+        </div>
+        <div class="container">
+            <div class="newsletter-inner">
+                <div class="newsletter-left">
+                    <div class="nl-icon-wrap">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <div class="nl-text">
+                        <span class="nl-tag">Stay Informed</span>
+                        <h2 class="nl-title" id="newsletter-heading">Get Breaking News Delivered to Your Inbox</h2>
+                        <p class="nl-desc">Join over 2.4 million subscribers who start their day with NewsWorld. Get curated top stories, exclusive analysis, and breaking alerts — free, every morning at 7 AM.</p>
+                        <ul class="nl-benefits">
+                            <li><i class="fas fa-check-circle"></i> Daily morning briefing</li>
+                            <li><i class="fas fa-check-circle"></i> Breaking news alerts</li>
+                            <li><i class="fas fa-check-circle"></i> Exclusive interviews & analysis</li>
+                            <li><i class="fas fa-check-circle"></i> Zero spam, unsubscribe anytime</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="newsletter-right">
+                    <div class="nl-form-card">
+                        <h3 class="nl-form-title">Subscribe for Free</h3>
+                        <p class="nl-form-sub">2,400,000+ subscribers trust us</p>
+                        <div class="nl-form">
+                            <div class="nl-field-group">
+                                <label for="nl-fname">First Name</label>
+                                <input type="text" id="nl-fname" placeholder="Your first name" aria-label="First name">
+                            </div>
+                            <div class="nl-field-group">
+                                <label for="nl-email">Email Address</label>
+                                                                      </select>
+                                </div>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="c-msg"><i class="fas fa-comment"></i> Message</label>
+                                <textarea id="c-msg" rows="5" placeholder="Write your message here..." aria-label="Message"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-lg btn-block">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info-wrap">
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Headquarters</h4>
+                            <p>NewsWorld Tower, Sector 44,<br>Gurugram, Haryana 122003, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4>Editorial Desk</h4>
+                            <p>+91 124 456 7890<br>Mon–Sat, 9 AM – 6 PM IST</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>news@newsworld.in<br>tips@newsworld.in</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon"><i class="fas fa-share-alt"></i></div>
+                        <div>
+                            <h4>Follow Us</h4>
+                            <div class="contact-socials">
+                                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end contact-layout -->
+        </div>
+    </section>
+    <!-- END CONTACT -->
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+
+                    <!-- Brand Column -->
+                    <div class="footer-col footer-brand-col">
+                        <a href="#" class="footer-logo" aria-label="NewsWorld Home">
+                            <span class="logo-icon"><i class="fas fa-globe-asia"></i></span>
+                            <span class="logo-text">News<span class="logo-accent">World</span></span>
+                        </a>
+                        <p class="footer-tagline">India's most trusted source for breaking news, in-depth analysis, and award-winning journalism since 2001.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="footer-social-btn" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <div class="footer-app-badges">
+                            <a href="#" class="app-badge" aria-label="Download on App Store">
+                                <i class="fab fa-apple"></i>
+                                <div><span>Download on the</span><strong>App Store</strong></div>
+                            </a>
+                            <a href="#" class="app-badge" aria-label="Get it on Google Play">
+                                <i class="fab fa-google-play"></i>
+                                <div><span>Get it on</span><strong>Google Play</strong></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Home</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Top Stories</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Latest News</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Video News</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Photo Gallery</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Podcast</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Newsletter</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Categories</h4>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Politics</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Business</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Sports</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Technology</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Health</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Science</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Entertainment</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> World</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Our Team</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Careers</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Advertise</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Press Room</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Terms of Use</a></li>
+                            <li><a href="#"><i class="fas fa-angle-right"></i> Sitemap</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; 2026 NewsWorld Media Pvt. Ltd. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Cookies</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- END FOOTER -->
+
+    <!-- Back to Top -->
+    <a href="#top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+ <script>
+  const toggle = document.querySelector('.menu-toggle');
+  const navList = document.querySelector('.nav-list');
+  if(toggle && navList){
+    toggle.addEventListener('click', () => navList.classList.toggle('open'));
+  }
+
+  // Back to top
+  const backTop = document.querySelector('.back-top');
+  window.addEventListener('scroll', () => {
+    if(backTop) backTop.style.opacity = window.scrollY > 300 ? '1' : '0';
+  });
+
+  // Live date in nav
+  const dateEl = document.querySelector('.nav-date span');
+  if(dateEl){
+    const d = new Date();
+    dateEl.textContent = d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  }
+</script>
+</body>
+</html>
